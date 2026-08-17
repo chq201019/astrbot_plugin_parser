@@ -13,7 +13,7 @@ _✨ 高性能低耦合的集合下载器：链接解析 + 媒体下载 + 小说
 
 ## 📖 介绍
 
-基于 [astrbot_plugin_parser](https://github.com/Zhalslar/astrbot_plugin_parser) 改造的集合下载器，在原版全部解析能力之上新增：
+本项目是基于 [astrbot_plugin_parser](https://github.com/Zhalslar/astrbot_plugin_parser)（原作者 [Zhalslar](https://github.com/Zhalslar)）二次开发的**衍生插件**，在原版全部解析能力之上新增：
 
 - 🔐 **B 站新版登录认证**：适配 B 站最新的 Set-Cookie 登录令牌下发方式，扫码登录后可持久化凭证并自动刷新，支持下载高画质视频
 - 🖥️ **异机 NapCat 文件发送**：当 NapCat 与 AstrBot 不在同一台服务器时，自动将文件/视频转为 HTTP URL 由 NapCat 自行下载发送，不再依赖 NapCat 机器上的本地路径
@@ -55,8 +55,8 @@ _✨ 高性能低耦合的集合下载器：链接解析 + 媒体下载 + 小说
 
 | 配置项 | 说明 | 默认值 |
 | --- | --- | --- |
-| `remote_file_server_url` | 异机 NapCat 场景下，AstrBot 所在服务器文件服务的 HTTP 地址；留空则使用本地 `file://` 方式 | `http://192.168.1.167:28080/f` |
-| `novel_helper_url` | 小说下载主机助手服务地址 | `http://192.168.1.167:28080` |
+| `remote_file_server_url` | 异机 NapCat 场景下，AstrBot 所在服务器文件服务的 HTTP 地址；留空则使用本地 `file://` 方式 | `http://<服务器IP>:28080/f` |
+| `novel_helper_url` | 小说下载主机助手服务地址 | `http://<服务器IP>:28080` |
 | `novel_helper_token` | 小说下载主机助手访问令牌（与 helper 服务配置保持一致） | `chq201019-novel` |
 
 ### 🖥️ 异机 NapCat 文件发送
@@ -80,7 +80,7 @@ Bot : 🔍 找到 12 本候选，回复编号即可下载：
 用户: 1
 Bot : 📥 开始下载《剑来》（烽火戏诸侯），整本下载需要几分钟…
 Bot : ✅ 《剑来(烽火戏诸侯).epub》下载完成，已上架到书架网站：
-     http://192.168.1.167:8000/book/22ce9981992e9ee8
+     https://read.chennet.dpdns.org/book/22ce9981992e9ee8
 ```
 
 也可以直接附带详情页链接一步到位：`/下载小说 https://www.xxx.com/book/123/`
@@ -109,7 +109,7 @@ systemctl enable --now novel-helper   # 见 scripts/novel-helper.service
 
 - 下载产物直接写入 read-shelf 书架书库目录（`/opt/read/books`），书架网站自动扫描上架
 - 支持 so-novel 全部书源规则（11 个免费书源，可扩展 rules）
-- 书架网站：`http://<服务器IP>:8000`
+- 书架网站：通过域名访问（如 `https://read.chennet.dpdns.org`）
 
 ## 🎉 指令
 
@@ -178,4 +178,12 @@ systemctl enable --now novel-helper   # 见 scripts/novel-helper.service
 
 ## 🎉 致谢
 
-核心解析代码来自 [astrbot_plugin_parser](https://github.com/Zhalslar/astrbot_plugin_parser) / [nonebot-plugin-parser](https://github.com/fllesser/nonebot-plugin-parser)，小说下载引擎来自 [so-novel](https://github.com/freeok/so-novel)，请前往原仓库给作者点个Star!
+本项目为**衍生插件**，核心代码来自以下开源项目，在此致以诚挚感谢：
+
+- **[astrbot_plugin_parser](https://github.com/Zhalslar/astrbot_plugin_parser)**（作者 [Zhalslar](https://github.com/Zhalslar)）：本项目的解析架构、各平台解析器、下载器、渲染器与消息发送器均基于该项目，本项目在其之上修复了 B 站新版登录、新增异机 NapCat 文件发送与小说下载能力
+- **[nonebot-plugin-parser](https://github.com/fllesser/nonebot-plugin-parser)**（作者 [fllesser](https://github.com/fllesser)）：astrbot_plugin_parser 的核心代码源自该项目
+- **[so-novel](https://github.com/freeok/so-novel)**（作者 [freeok](https://github.com/freeok)）：小说下载引擎，本项目通过其 Web/CLI 模式实现小说聚合搜索与 EPUB 下载
+
+本项目遵循 MIT 许可（见 [LICENSE](LICENSE)），请前往原仓库给作者们点个 Star！
+
+> 本仓库中未使用原项目 logo 等宣传资源，仅保留代码实现。

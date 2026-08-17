@@ -225,7 +225,7 @@ class PluginConfig(ConfigNode):
     proxy: str | None
 
     # ---------- 跨服务器文件发送 ----------
-    # 主机侧文件服务基础地址（如 http://192.168.1.167:28080/f）。
+    # 主机侧文件服务基础地址（如 http://<服务器IP>:28080/f）。
     # 当 NapCat 与 AstrBot 不在同一台服务器时，把要发送的文件转成 HTTP URL，
     # 由 NapCat 自行下载后发送；留空则使用旧的本地 file:// 方式。
     remote_file_server_url: str | None

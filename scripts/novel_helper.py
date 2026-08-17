@@ -47,8 +47,8 @@ CONFIG_INI = "/opt/novel-helper/config.ini"  # CLI 覆盖配置(关闭进度条)
 # AstrBot 插件缓存目录（宿主路径，容器 /AstrBot/data/plugin_data/astrbot_plugin_parser/cache）
 CACHE_ROOT = "/opt/1panel/apps/astrbot/astrbot/data/plugin_data/astrbot_plugin_parser/cache"
 
-# 小说网站对外地址（read-shelf, 与 AstrBot 同机）
-SITE_URL = "http://192.168.1.167:8000"
+# 小说网站对外地址（read-shelf, 通过 Cloudflare 域名访问）
+SITE_URL = "https://read.chennet.dpdns.org"
 
 # 接口令牌（插件侧配置保持一致）
 TOKEN = "chq201019-novel"

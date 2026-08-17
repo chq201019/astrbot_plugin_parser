@@ -1,5 +1,12 @@
 # 更新日志
 
+## v1.6.2
+
+- 上架插件市场准备：metadata 作者与 repo 指向本项目仓库，help 补充命令说明
+- 移除原项目 logo 等宣传资源（图标留空）
+- 小说书架链接改为域名访问（`https://read.chennet.dpdns.org`）
+- README 完善致谢：明确本项目为 astrbot_plugin_parser / nonebot-plugin-parser / so-novel 的衍生项目
+
 ## v1.6.1
 
 新功能：
