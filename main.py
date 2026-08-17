@@ -24,6 +24,7 @@ from .core.parsers import BaseParser, BilibiliParser
 from .core.render import Renderer
 from .core.sender import MessageSender
 from .core.utils import extract_json_url
+from .core.wizard import NovelWizard
 
 
 class ParserPlugin(Star):
@@ -42,6 +43,8 @@ class ParserPlugin(Star):
         self.sender = MessageSender(self.cfg, self.renderer)
         # 小说下载器
         self.novel = NovelDownloader(self.cfg)
+        # 小说下载引导器
+        self.wizard = NovelWizard(self.novel)
         # 缓存清理器
         self.cleaner = CacheCleaner(self.cfg)
         # 关键词 -> Parser 映射
@@ -118,6 +121,10 @@ class ParserPlugin(Star):
     async def on_message(self, event: AstrMessageEvent):
         """消息的统一入口"""
         umo = event.unified_msg_origin
+
+        # 小说下载引导流程优先消费消息
+        if await self.wizard.handle(event):
+            return
 
         # 白名单
         if self.cfg.whitelist and umo not in self.cfg.whitelist:
@@ -257,15 +264,15 @@ class ParserPlugin(Star):
     @filter.permission_type(filter.PermissionType.ADMIN)
     @filter.command("下载小说", alias={"小说下载", "novel", "下小说"})
     async def download_novel(self, event: AstrMessageEvent):
-        """下载小说并上架到书架网站"""
+        """下载小说并上架到书架网站（引导式）
+
+        不带链接：进入引导流程（搜索书名 -> 选择 -> 下载）；
+        带链接：直接下载（兼容旧用法）。
+        """
         text = event.message_str or ""
         m = re.search(r"https?://[^\s，。]+", text)
         if not m:
-            yield event.plain_result(
-                "请附带小说详情页链接，例如：\n"
-                "/下载小说 https://www.qidian.com/book/123456789/\n"
-                "（支持 so-novel 规则覆盖的站点：起点、番茄、晋江、笔趣阁等）"
-            )
+            await self.wizard.start(event)
             return
 
         url = m.group(0)

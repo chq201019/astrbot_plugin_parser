@@ -68,21 +68,47 @@ _✨ 高性能低耦合的集合下载器：链接解析 + 媒体下载 + 小说
 
 ### 📚 小说下载
 
-小说功能依赖主机侧 `novel-helper` 服务（so-novel Docker 容器 + 文件服务二合一）：
+**引导式下载（推荐）**：发送 `/下载小说` 不带链接，机器人会引导你一步步操作：
+
+```
+用户: /下载小说
+Bot : 📖 小说下载引导开始！请发送【书名或作者】关键词进行搜索（如：剑来）…
+用户: 剑来
+Bot : 🔍 找到 12 本候选，回复编号即可下载：
+     (悠久小说网) 1. 《剑来》烽火戏诸侯 ｜ 更新:第78章 睡起一篇新 连载 1000万字
+     (燃文小说网) 2. 《剑来》天蚕土豆 ｜ …
+用户: 1
+Bot : 📥 开始下载《剑来》（烽火戏诸侯），整本下载需要几分钟…
+Bot : ✅ 《剑来(烽火戏诸侯).epub》下载完成，已上架到书架网站：
+     http://192.168.1.167:8000/book/22ce9981992e9ee8
+```
+
+也可以直接附带详情页链接一步到位：`/下载小说 https://www.xxx.com/book/123/`
+
+小说功能依赖主机侧 `novel-helper` 服务（so-novel Web 常驻容器 + 文件服务二合一）：
 
 ```bash
 # 1. 拉取 so-novel 镜像（国内网络可用 ghcr.dockerproxy.net 镜像加速）
 docker pull ghcr.io/freeok/sonovel:latest
 
-# 2. 部署 novel-helper（Python3 标准库，无额外依赖）
+# 2. 部署 so-novel Web 常驻容器（聚合搜索 + 下载）
+docker run -d --name sonovel-web --restart unless-stopped \
+  -p 127.0.0.1:7765:7765 \
+  -v /opt/read/books:/sonovel/downloads \
+  -v /opt/novel-helper/config-web.ini:/sonovel/config.ini:ro \
+  -e JAVA_OPTS="-Dmode=web" \
+  ghcr.io/freeok/sonovel:latest
+
+# 3. 部署 novel-helper（Python3 标准库，无额外依赖）
 cp scripts/novel_helper.py /opt/novel-helper/novel_helper.py
 cp scripts/config.ini /opt/novel-helper/config.ini
+cp scripts/config-web.ini /opt/novel-helper/config-web.ini
 # systemd 托管：
 systemctl enable --now novel-helper   # 见 scripts/novel-helper.service
 ```
 
 - 下载产物直接写入 read-shelf 书架书库目录（`/opt/read/books`），书架网站自动扫描上架
-- 支持 so-novel 全部书源规则（起点/番茄/晋江/笔趣阁等 11 个免费书源，可扩展 rules）
+- 支持 so-novel 全部书源规则（11 个免费书源，可扩展 rules）
 - 书架网站：`http://<服务器IP>:8000`
 
 ## 🎉 指令
@@ -92,7 +118,7 @@ systemctl enable --now novel-helper   # 见 scripts/novel-helper.service
 | 开启解析 |      ADMIN        |     开启当前会话的解析功能      |
 | 关闭解析 |      ADMIN        |    关闭当前会话的解析功能      |
 |  blogin  |      ADMIN        |   扫码获取 B 站凭证 |
-| 下载小说 |      ADMIN        |   下载小说并上架书架网站（支持别名：小说下载/novel/下小说） |
+| 下载小说 |      ADMIN        |   引导式下载小说并上架书架（支持别名：小说下载/novel/下小说；附带链接可直接下载） |
 
 ---
 
