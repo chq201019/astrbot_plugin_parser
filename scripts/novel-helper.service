@@ -1,0 +1,14 @@
+[Unit]
+Description=Novel Helper for AstrBot parser plugin (so-novel download + file serving)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/novel-helper/novel_helper.py --port 28080
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
