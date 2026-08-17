@@ -1,7 +1,19 @@
 name: astrbot_plugin_parser
 display_name: 集合下载器
+short_desc: 链接解析 + 媒体下载 + 小说下载上架书架
 desc: 高性能低耦合的集合下载器。支持的类型：视频、图集、音频、小说。支持的平台：A站、B站、抖音、tiktok、微博、小红书、快手、油管、X...（含 B站新版 Set-Cookie 登录、异机 NapCat 文件发送、小说下载自动上架书架网站）
 help: 发送 /下载小说 可进入小说引导下载流程；发送 /登录B站 扫码登录 B 站。
-version: v1.6.2
+version: 1.6.2
 author: chq201019
 repo: https://github.com/chq201019/astrbot_plugin_parser
+astrbot_version: ">=4.17.0"
+support_platforms:
+  - aiocqhttp
+social_link: https://github.com/chq201019
+tags:
+  - 解析
+  - 下载
+  - B站
+  - 小说
+  - 视频
+  - 图集
