@@ -4,4 +4,4 @@ desc: 高性能低耦合的集合下载器。支持的类型：视频、图集�
 help: 略
 version: v1.6.0
 author: Zhalslar
-repo: https://github.com/Zhalslar/astrbot_plugin_parser
+repo: https://github.com/chq201019/astrbot_mix_downloader
